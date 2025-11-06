@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Steam Name Generator</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="steam-name-generator">
+        <div class="tool-card">
+            <div class="tool-header">
+                <h1>Steam Name Generator</h1>
+                <p class="tool-description">Generate unique, creative Steam usernames with advanced customization options</p>
+            </div>
+
+            <div class="tool-controls">
+                <div class="control-group">
+                    <label for="nameStyle">Name Style</label>
+                    <select id="nameStyle">
+                        <option value="gaming">Gaming Pro</option>
+                        <option value="fantasy">Fantasy</option>
+                        <option value="cyberpunk">Cyberpunk</option>
+                        <option value="military">Military Ops</option>
+                        <option value="anime">Anime</option>
+                        <option value="random">Random Mix</option>
+                    </select>
+                </div>
+
+                <div class="control-group">
+                    <label for="nameLength">Name Length</label>
+                    <select id="nameLength">
+                        <option value="short">Short (5-8 chars)</option>
+                        <option value="medium" selected>Medium (9-15 chars)</option>
+                        <option value="long">Long (16-25 chars)</option>
+                    </select>
+                </div>
+
+                <div class="control-group">
+                    <label for="includeNumbers">Include Numbers</label>
+                    <select id="includeNumbers">
+                        <option value="none">None</option>
+                        <option value="end" selected>At End</option>
+                        <option value="mixed">Mixed</option>
+                    </select>
+                </div>
+
+                <div class="control-group">
+                    <label for="includeSymbols">Include Special Characters</label>
+                    <select id="includeSymbols">
+                        <option value="no" selected>No</option>
+                        <option value="yes">Yes (_, -)</option>
+                    </select>
+                </div>
+
+                <div class="control-group">
+                    <label for="nameCount">Generate Count</label>
+                    <select id="nameCount">
+                        <option value="5">5 Names</option>
+                        <option value="10" selected>10 Names</option>
+                        <option value="20">20 Names</option>
+                        <option value="50">50 Names</option>
+                    </select>
+                </div>
+
+                <div class="button-container">
+                    <button id="generateBtn" class="primary-btn">Generate Names</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="results-section" id="resultsSection">
+            <div class="tool-card">
+                <div class="card-header">
+                    <h2>Generated Names</h2>
+                    <div class="action-buttons">
+                        <button id="downloadBtn" class="action-btn download-btn">Download CSV</button>
+                        <button id="shareBtn" class="action-btn share-btn">Share Results</button>
+                    </div>
+                </div>
+
+                <div class="names-grid" id="namesGrid"></div>
+            </div>
+
+            <div class="tool-card">
+                <h2>Name Statistics</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-value" id="avgLength">0</div>
+                        <div class="stat-label">Avg Length</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="uniqueChars">0</div>
+                        <div class="stat-label">Unique Characters</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="withNumbers">0</div>
+                        <div class="stat-label">With Numbers</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="withSymbols">0</div>
+                        <div class="stat-label">With Symbols</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tool-card">
+                <h2>Character Distribution</h2>
+                <canvas id="charChart"></canvas>
+            </div>
+
+            <div class="tool-card">
+                <h2>Length Distribution</h2>
+                <canvas id="lengthChart"></canvas>
+            </div>
+
+            <div class="tool-card">
+                <h2>Detailed Analysis</h2>
+                <div class="analysis-table-wrapper">
+                    <table class="analysis-table" id="analysisTable">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Length</th>
+                                <th>Style</th>
+                                <th>Complexity</th>
+                                <th>Memorability</th>
+                            </tr>
+                        </thead>
+                        <tbody id="analysisTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
